@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="project-form-container">
+    {% if is_edit %}
+    <h1>Edit Project</h1>
+    {% else %}
+    <h1>Create a New Project</h1>
+    {% endif %}
+
+    <form method="post" class="project-form">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit" class="submit-button">
+            {% if is_edit %}
+            Update Project
+            {% else %}
+            Create Project
+            {% endif %}
+        </button>
+    </form>
+
+    <a href="{% url 'project' %}" class="back-link">
+        Back to Projects
+    </a>
+</div>
+{% endblock %}
